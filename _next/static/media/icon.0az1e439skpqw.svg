@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+<title>STRAK</title>
+<rect width="160" height="160" rx="6" fill="#0a0b0c"/>
+<path transform="translate(20 30)" d="M0 0H120V18H18V41H120V100H0V82H102V59H0Z" fill="#f8f8f6"/>
+<rect y="89" width="160" height="5" fill="#f25c26"/>
+</svg>

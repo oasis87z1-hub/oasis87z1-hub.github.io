@@ -1,0 +1,29 @@
+body.bin – Körpermodell für die 3D-Figur im bodique-Probetraining (Body3D)
+
+Quelle
+  MakeHuman 1.x, offizielles Repository der MakeHuman Community
+  https://github.com/makehumancommunity/makehuman (Branch master), geladen am 05.12.2026
+  Verwendete Dateien:
+    makehuman/data/3dobjs/base.obj                                   (Grundnetz hm08)
+    makehuman/data/targets/macrodetails/caucasian-male-young.target  (Gewicht 1.0)
+    makehuman/data/targets/macrodetails/universal-male-young-maxmuscle-averageweight.target (Gewicht 1.25)
+    makehuman/data/rigs/default.mhskel, default_weights.mhw          (nur für die Armhaltung)
+
+Lizenz
+  CC0 1.0 Universal (Public Domain Dedication), keine Namensnennung nötig.
+  Beleg: LICENSE.md im Repository-Stamm ("These assets have been released under CC0 1.0 Universal":
+  Grundnetz, Proxies, Targets und Modifier, Texturen, Kleidung, Posen) sowie der Kopf jeder Datei
+  ("This asset was explicitly released as CC0 in september 2020"); default_weights.mhw: "license": "CC0".
+  Copyright-Inhaber zum Zeitpunkt der CC0-Freigabe: Data Collection AB, Joel Palmius, Jonas Hauquier
+  (ursprünglich Manuel Bastioni). Der MakeHuman-Programmcode (AGPL) ist nicht enthalten.
+
+Bearbeitung (eigene Skripte, außerhalb des Repos)
+  Targets angewendet, Arme und Beine über das Skelett in eine natürliche Standhaltung gebracht,
+  Rumpf und Glieder leicht verbreitert, nur Körper und Augäpfel behalten (ohne Zähne, Zunge, Wimpern,
+  Hilfsgeometrie), auf 1.985 Einheiten Höhe normiert, Umgebungsverdeckung je Vertex gebacken
+  (Blender Cycles), Muskelzonen je Vertex nach anatomischen Regeln zugeordnet.
+
+Format (little endian)
+  "BQM1" | n u32 | m u32 | min xyz f32 | max xyz f32
+  Positionen u16×3n (auf min/max quantisiert) | Verdeckung weit u8×n | fein u8×n
+  Zone u8×n (Index in MUSCLES, 255 = neutral) | Auffüllen auf 4 Byte | Dreiecke u16×3m
